@@ -94,6 +94,7 @@ export const state = {
   // Settings
   useIK: false,
   lockLimbLengths: false,
+  anatomicalLimits: true,
 
   // Hierarchy constants (defaults)
   PELVIS_CHILDREN: [],

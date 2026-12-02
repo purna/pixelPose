@@ -1,6 +1,6 @@
 import { state } from './state.js';
 import { saveHistory } from './history.js';
-import { solveIK } from './kinematics.js';
+import { solveIK, clampJointAngles } from './kinematics.js';
 
 const NODE_RADIUS = 7;
 
@@ -88,6 +88,9 @@ export function moveDrag(state, dx, dy) {
         n.y += dy;
       }
     });
+
+    // Keep joints anatomical even in free-drag mode
+    clampJointAngles(state);
 
     // Enforce foot anchoring even in free-drag mode
     if (state.footAnchor && state.currentFootNodes && state.currentFootNodes.length > 0) {

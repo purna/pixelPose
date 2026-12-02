@@ -146,6 +146,23 @@ export function render(ctx, canvas, st) {
   ctx.restore();
 }
 
+// Draw only the posed character (sprites if loaded, else limb-shape skeleton)
+// on a transparent background — used by sprite-sheet export and demos.
+export function drawCharacterFrame(ctx, nodeList, st, opts = {}) {
+  const cx = opts.cx ?? 0, cy = opts.cy ?? 0, scale = opts.scale ?? 1;
+  const alpha = opts.alpha ?? 1;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(scale, scale);
+  const sprites = getSprites(st.meta.bodyType);
+  if (sprites && Object.keys(sprites).length > 0) {
+    drawSpriteSkeleton(ctx, nodeList, alpha, st, sprites);
+  } else {
+    drawSkeleton(ctx, nodeList, alpha, null, st, false);
+  }
+  ctx.restore();
+}
+
 function drawLimb(ctx, ax, ay, bx, by, widthA, widthB, color, alphaVal, image = null) {
   ctx.globalAlpha = alphaVal;
   const dx = bx - ax, dy = by - ay;

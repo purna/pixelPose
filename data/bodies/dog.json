@@ -201,41 +201,58 @@
       "foot_r-knee_r": 60.6
     },
     "angles": {
-      "neck": {
-        "min": -50,
-        "max": 50
-      },
-      "shoulder_l": {
-        "min": -100,
-        "max": 180
-      },
-      "shoulder_r": {
-        "min": -100,
-        "max": 180
-      },
       "elbow_l": {
-        "min": -160,
-        "max": 160
+        "rest": 159.4,
+        "mode": "hinge",
+        "t": -1,
+        "flex": 155,
+        "hyper": 12
       },
       "elbow_r": {
-        "min": -160,
-        "max": 160
+        "rest": -172.8,
+        "mode": "hinge",
+        "t": -1,
+        "flex": 155,
+        "hyper": 12
       },
       "hip_l": {
-        "min": -100,
-        "max": 180
+        "rest": 105.9,
+        "mode": "free",
+        "span": 170
       },
       "hip_r": {
-        "min": -100,
-        "max": 180
+        "rest": -102.4,
+        "mode": "free",
+        "span": 170
       },
       "knee_l": {
-        "min": -160,
-        "max": 160
+        "rest": 165.7,
+        "mode": "hinge",
+        "t": -1,
+        "flex": 155,
+        "hyper": 12
       },
       "knee_r": {
-        "min": -160,
-        "max": 160
+        "rest": -175.6,
+        "mode": "hinge",
+        "t": -1,
+        "flex": 155,
+        "hyper": 12
+      },
+      "neck": {
+        "rest": 128.3,
+        "mode": "free",
+        "span": 50
+      },
+      "shoulder_l": {
+        "rest": 157.8,
+        "mode": "free",
+        "span": 170
+      },
+      "shoulder_r": {
+        "rest": -131.5,
+        "mode": "free",
+        "span": 170
       }
     },
     "distanceLimits": {

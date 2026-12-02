@@ -32,6 +32,10 @@ export function initSidebar(state, callbacks) {
     state.lockLimbLengths = e.target.checked;
   });
 
+  document.getElementById('limitsToggle').addEventListener('change', (e) => {
+    state.anatomicalLimits = e.target.checked;
+  });
+
   // Render helper
   function render() {
     if (callbacks.onRender) callbacks.onRender();

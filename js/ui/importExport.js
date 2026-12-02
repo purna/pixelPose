@@ -1,5 +1,5 @@
 import { state } from '../core/state.js';
-import { render } from '../core/renderer.js';
+import { render, drawCharacterFrame } from '../core/renderer.js';
 import { loadCustomParts } from '../spriteLoader.js';
 
 let callbacks = null;
@@ -117,66 +117,63 @@ export function exportPNG() {
 export function exportSpriteSheet() {
   const canvas = document.getElementById('mainCanvas');
   if (!canvas) return;
-  
+
   const frameCount = state.frames.length;
   if (frameCount === 0) return;
-  
-  const frameSize = state.spriteBox.width || 375;
+
+  // Square cells sized to the character bounding box
+  const frameSize = Math.max(state.spriteBox.width || 320, state.spriteBox.height || 375);
+  // Grid: up to 5 columns, then wrap rows
+  const cols = Math.min(frameCount, 5);
+  const rows = Math.ceil(frameCount / cols);
   const exportCanvas = document.createElement('canvas');
-  exportCanvas.width = frameSize * frameCount;
-  exportCanvas.height = frameSize;
+  exportCanvas.width = frameSize * cols;
+  exportCanvas.height = frameSize * rows;
   const ctx = exportCanvas.getContext('2d');
-  
-  // Store current state
-  const originalNodes = JSON.parse(JSON.stringify(state.nodes));
-  const originalFrame = state.currentFrame;
-  
-  // Render each frame
+
+  const scale = frameSize / 520; // world units (±260 around pose origin) fit the cell
+
+  // Draw each animation frame as the real (textured) character
   state.frames.forEach((frame, i) => {
-    state.nodes = frame.nodes;
-    
-    // Clear frame area
-    ctx.clearRect(i * frameSize, 0, frameSize, frameSize);
-    
-    // Draw skeleton
-    ctx.save();
-    ctx.translate(i * frameSize + frameSize / 2, frameSize / 2);
-    ctx.scale(state.view.charScale, state.view.charScale);
-    
-    // Draw bones
-    ctx.strokeStyle = '#00ffcc';
-    ctx.lineWidth = 2;
-    state.bones.forEach(([parentId, childId]) => {
-      const parent = state.nodes.find(n => n.id === parentId);
-      const child = state.nodes.find(n => n.id === childId);
-      if (parent && child) {
-        ctx.beginPath();
-        ctx.moveTo(parent.x, parent.y);
-        ctx.lineTo(child.x, child.y);
-        ctx.stroke();
-      }
+    const col = i % cols, row = Math.floor(i / cols);
+    drawCharacterFrame(ctx, frame.nodes, state, {
+      cx: col * frameSize + frameSize / 2,
+      cy: row * frameSize + frameSize * 0.62,
+      scale,
     });
-    
-    // Draw nodes
-    ctx.fillStyle = '#00ffcc';
-    state.nodes.forEach(n => {
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, 6, 0, Math.PI * 2);
-      ctx.fill();
-    });
-    
-    ctx.restore();
   });
-  
-  // Restore state
-  state.nodes = originalNodes;
-  state.currentFrame = originalFrame;
-  
-  // Download
+
+  // Optional frame labels (top-left of each cell)
+  ctx.font = `${Math.round(frameSize * 0.045)}px monospace`;
+  ctx.fillStyle = 'rgba(160,160,180,0.9)';
+  state.frames.forEach((frame, i) => {
+    const col = i % cols, row = Math.floor(i / cols);
+    const label = frame.label || `Frame ${i + 1}`;
+    ctx.fillText(label, col * frameSize + 10, row * frameSize + Math.round(frameSize * 0.05));
+  });
+
+  // Download PNG
+  const name = (state.meta.name || 'spritesheet').replace(/\s+/g, '_');
   const link = document.createElement('a');
-  link.download = (state.meta.name || 'spritesheet') + '.png';
+  link.download = name + '_sheet.png';
   link.href = exportCanvas.toDataURL('image/png');
   link.click();
+
+  // Download companion atlas JSON (cell size, fps, frame order)
+  const atlas = {
+    image: name + '_sheet.png',
+    frameSize: { w: frameSize, h: frameSize },
+    grid: { cols, rows },
+    fps: 12,
+    direction: state.meta.direction || 'left',
+    bodyType: state.meta.bodyType || null,
+    frames: state.frames.map((f, i) => ({
+      index: i,
+      label: f.label || `frame_${i}`,
+      cell: { x: (i % cols) * frameSize, y: Math.floor(i / cols) * frameSize }
+    }))
+  };
+  downloadJSON(JSON.stringify(atlas, null, 2), name + '_sheet.json');
 }
 
 export function exportAPNG() {
