@@ -7,7 +7,8 @@ import { saveHistory, undo, redo } from './core/history.js';
 import { loadBodyDefinition, getCurrentNodes, getCurrentBones, getCurrentConstraints } from './skeleton.js';
 import Config from './config.js';
 import { DatabaseManager } from './databaseManager.js';
-import { loadSprites } from './spriteLoader.js';
+import { loadSprites, loadCustomParts } from './spriteLoader.js';
+import * as spriteTextures from './ui/spriteTextures.js';
 
 import * as sidebar from './ui/sidebar.js';
 import { syncBoneLengthsFromNodes } from './ui/sidebar.js';
@@ -101,7 +102,10 @@ async function loadBody(bodyType) {
   timeline.updateFrameBadge();
   sidebar.updateAnimationList(bodyType);
   sidebar.updateBoneLengthsUI(state, render);
-  loadSprites(bodyType).then(() => render());
+  loadSprites(bodyType, state.sprite.customParts).then(() => {
+    spriteTextures.init(state, callbacks.onTextureChange);
+    render();
+  });
   saveHistory();
   render();
 }

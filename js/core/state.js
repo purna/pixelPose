@@ -9,6 +9,15 @@ export const state = {
   currentGroundY: 130,
   bodyImages: {},
 
+  // Sprite / texture system
+  sprite: {
+    // Custom part textures per body type: { [bodyType]: { [partKey]: PartTexture } }
+    // PartTexture: { src, pivotY, naturalW, naturalH, offsetX, offsetY, scale, rotation, name, source }
+    customParts: {},
+    // Last loaded sprite sheet for slicing: { src, name, width, height }
+    sheet: null
+  },
+
   // Animation
   frames: [],
   currentFrame: 0,

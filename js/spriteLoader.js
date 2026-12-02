@@ -1,23 +1,14 @@
 /**
  * spriteLoader.js
- * Loads and caches SVG body-part images for sprite rendering.
+ * Loads and caches SVG/bitmap body-part images for sprite rendering.
  *
- * Each SVG is fetched, serialised to a Blob URL, and drawn into an
- * HTMLImageElement so the canvas renderer can call ctx.drawImage() on it.
- *
- * Pivot convention (matches the SVG files):
- *   Every part is drawn with its PROXIMAL pivot at (0, 0) in its own
- *   coordinate system.  The renderer translates to the proximal joint,
- *   rotates to the bone angle, then draws the image offset so the pivot
- *   dot sits at the origin.
+ * Built-in parts come from the PART_CATALOGUE. Users can also assign custom
+ * textures (individual images or slices from a sprite sheet) per body part.
+ * Custom parts override built-in parts for the same key.
  */
 
 // ─── Part catalogue ──────────────────────────────────────────────────────────
 // Maps bodyType → { boneKey: { file, pivotY, naturalH } }
-//   file      – path relative to project root
-//   pivotY    – Y position of the PROXIMAL pivot inside the SVG viewBox
-//               (used to align the image so the pivot sits at canvas origin)
-//   naturalH  – full height of the SVG viewBox (for scale calc)
 
 const PART_CATALOGUE = {
   'adult-male': {
@@ -80,67 +71,128 @@ const PART_CATALOGUE = {
   },
 };
 
-// Alias female and child to human parts
 PART_CATALOGUE['adult-female'] = PART_CATALOGUE['adult-male'];
 PART_CATALOGUE['child']        = PART_CATALOGUE['adult-male'];
 
 // ─── Cache ───────────────────────────────────────────────────────────────────
-// partCache[bodyType][partKey] = { img: HTMLImageElement, meta: { pivotY, naturalH, w, h } }
-const partCache = {};
+// builtInCache[bodyType][partKey] = { img, pivotY, naturalH, w, h, src }
+const builtInCache = {};
+// customCache[bodyType][partKey] = { img, pivotY, naturalH, w, h, src }
+const customCache = {};
 
-// ─── Loader ──────────────────────────────────────────────────────────────────
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
 
-/**
- * Load (or return cached) all parts for a given body type.
- * Returns a Promise that resolves once every image is ready.
- * @param {string} bodyType  e.g. 'adult-male' | 'horse' | 'dog' | 'cat'
- * @returns {Promise<Object>}  the loaded part map for this body type
- */
-export async function loadSprites(bodyType) {
+function normalizePart(img, meta = {}, fallback = {}) {
+  const w = meta.w || meta.naturalW || img.naturalWidth || fallback.w || 0;
+  const h = meta.h || meta.naturalH || img.naturalHeight || fallback.h || 0;
+  return {
+    img,
+    pivotY: meta.pivotY ?? fallback.pivotY ?? 0,
+    naturalH: meta.naturalH ?? fallback.naturalH ?? h,
+    w,
+    h,
+    offsetX: meta.offsetX ?? 0,
+    offsetY: meta.offsetY ?? 0,
+    scale: meta.scale ?? 1,
+    rotation: meta.rotation ?? 0,
+    src: meta.src || fallback.src || img.src,
+    name: meta.name || fallback.name || ''
+  };
+}
+
+export function getPartCatalogue(bodyType) {
+  return PART_CATALOGUE[bodyType] || {};
+}
+
+export function getBodyPartKeys(bodyType) {
+  return Object.keys(getPartCatalogue(bodyType));
+}
+
+export async function loadSprites(bodyType, customParts = null) {
   const catalogue = PART_CATALOGUE[bodyType];
   if (!catalogue) return {};
 
-  if (partCache[bodyType]) return partCache[bodyType];
-
-  partCache[bodyType] = {};
-
-  const promises = Object.entries(catalogue).map(([partKey, meta]) => {
-    return new Promise((resolve) => {
-      const img = new Image();
-      img.onload = () => {
-        partCache[bodyType][partKey] = {
-          img,
-          pivotY: meta.pivotY,
-          naturalH: meta.naturalH,
-          w: img.naturalWidth,
-          h: img.naturalHeight,
-        };
-        resolve();
-      };
-      img.onerror = () => {
-        // Part file missing — resolve silently so other parts still load
+  if (!builtInCache[bodyType]) {
+    builtInCache[bodyType] = {};
+    await Promise.all(Object.entries(catalogue).map(async ([partKey, meta]) => {
+      try {
+        const img = await loadImage(meta.file);
+        builtInCache[bodyType][partKey] = normalizePart(img, meta, meta);
+      } catch {
         console.warn(`[spriteLoader] missing: ${meta.file}`);
-        resolve();
-      };
-      img.src = meta.file;
-    });
-  });
+      }
+    }));
+  }
 
-  await Promise.all(promises);
-  return partCache[bodyType];
+  if (customParts) {
+    await loadCustomParts(bodyType, customParts);
+  }
+
+  return getSprites(bodyType);
 }
 
-/**
- * Return the cached part map synchronously (null if not yet loaded).
- * @param {string} bodyType
- */
+export async function loadCustomParts(bodyType, customParts = {}) {
+  if (!customCache[bodyType]) customCache[bodyType] = {};
+  const entries = Object.entries(customParts || {});
+  await Promise.all(entries.map(async ([partKey, meta]) => {
+    if (!meta || !meta.src) return;
+    const cached = customCache[bodyType][partKey];
+    if (cached && cached.src === meta.src && cached.pivotY === (meta.pivotY ?? cached.pivotY)) {
+      // Update transform fields even when image src unchanged
+      customCache[bodyType][partKey] = { ...cached, ...meta, img: cached.img, w: meta.w || cached.w, h: meta.h || cached.h };
+      return;
+    }
+    try {
+      const img = await loadImage(meta.src);
+      customCache[bodyType][partKey] = normalizePart(img, meta, getPartCatalogue(bodyType)[partKey] || {});
+    } catch (err) {
+      console.warn(`[spriteLoader] custom part failed: ${partKey}`, err);
+    }
+  }));
+
+  // Remove cached custom parts no longer present
+  for (const key of Object.keys(customCache[bodyType])) {
+    if (!customParts[key]) delete customCache[bodyType][key];
+  }
+  return customCache[bodyType];
+}
+
+export function setCustomPart(bodyType, partKey, partData) {
+  if (!customCache[bodyType]) customCache[bodyType] = {};
+  if (!partData) {
+    delete customCache[bodyType][partKey];
+    return;
+  }
+  const img = partData.img;
+  if (img) {
+    customCache[bodyType][partKey] = normalizePart(img, partData, getPartCatalogue(bodyType)[partKey] || {});
+  }
+}
+
 export function getSprites(bodyType) {
-  return partCache[bodyType] || null;
+  const base = builtInCache[bodyType] || {};
+  const custom = customCache[bodyType] || {};
+  return { ...base, ...custom };
 }
 
-/**
- * Clear cached sprites (e.g. after hot-reload in dev).
- */
-export function clearSpriteCache() {
-  Object.keys(partCache).forEach(k => delete partCache[k]);
+export function getCustomSprites(bodyType) {
+  return customCache[bodyType] || {};
+}
+
+export function clearSpriteCache(bodyType = null) {
+  if (bodyType) {
+    delete builtInCache[bodyType];
+    delete customCache[bodyType];
+  } else {
+    Object.keys(builtInCache).forEach(k => delete builtInCache[k]);
+    Object.keys(customCache).forEach(k => delete customCache[k]);
+  }
 }

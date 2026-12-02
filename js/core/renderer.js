@@ -187,25 +187,39 @@ function drawSpriteLimb(ctx, ax, ay, bx, by, part, alpha) {
   const boneLen = Math.hypot(bx - ax, by - ay);
   if (boneLen < 1) return;
   const angle = Math.atan2(by - ay, bx - ax) - Math.PI / 2;
-  const scaleY = boneLen / part.naturalH;
+  const partScale = part.scale ?? 1;
+  const scaleY = (boneLen / (part.naturalH || part.h || 1)) * partScale;
   const scaleX = scaleY;
-  const imgW = part.w * scaleX;
-  const imgH = part.h * scaleY;
-  const pivotOffsetY = part.pivotY * scaleY;
+  const imgW = (part.w || part.img.naturalWidth) * scaleX;
+  const imgH = (part.h || part.img.naturalHeight) * scaleY;
+  const pivotOffsetY = (part.pivotY ?? 0) * scaleY;
+  const offsetX = (part.offsetX ?? 0) * scaleX;
+  const offsetY = (part.offsetY ?? 0) * scaleY;
+  const rot = ((part.rotation ?? 0) * Math.PI) / 180;
+
   ctx.save();
   ctx.globalAlpha = alpha;
   ctx.translate(ax, ay);
-  ctx.rotate(angle);
-  ctx.drawImage(part.img, -imgW / 2, -pivotOffsetY, imgW, imgH);
+  ctx.rotate(angle + rot);
+  ctx.drawImage(part.img, -imgW / 2 + offsetX, -pivotOffsetY + offsetY, imgW, imgH);
   ctx.restore();
 }
 
 function drawSpriteAnchor(ctx, nx, ny, part, alpha) {
   if (!part || !part.img) return;
+  const partScale = part.scale ?? 1;
+  const imgW = (part.w || part.img.naturalWidth) * partScale;
+  const imgH = (part.h || part.img.naturalHeight) * partScale;
+  const pivotY = (part.pivotY ?? 0) * partScale;
+  const offsetX = (part.offsetX ?? 0) * partScale;
+  const offsetY = (part.offsetY ?? 0) * partScale;
+  const rot = ((part.rotation ?? 0) * Math.PI) / 180;
+
   ctx.save();
   ctx.globalAlpha = alpha;
   ctx.translate(nx, ny);
-  ctx.drawImage(part.img, -part.w / 2, -part.pivotY, part.w, part.h);
+  ctx.rotate(rot);
+  ctx.drawImage(part.img, -imgW / 2 + offsetX, -pivotY + offsetY, imgW, imgH);
   ctx.restore();
 }
 

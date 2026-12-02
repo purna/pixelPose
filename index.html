@@ -358,6 +358,50 @@
               <span id="spriteFrameSizeVal" class="val-display">375</span>
             </div>
           </div>
+          <div class="settings-section" id="textureSection">
+            <h4>Texture Assignment</h4>
+            <div class="color-row">
+              <label>Upload Custom Texture</label>
+              <input type="file" id="textureUploadInput" accept="image/*" style="display:none">
+              <button class="btn tiny" id="textureUploadBtn">Browse...</button>
+            </div>
+            <div class="color-row">
+              <label for="texturePartSelect">Apply to part</label>
+              <select id="texturePartSelect" disabled>
+                <option value="">Select a body part...</option>
+              </select>
+            </div>
+            <div class="color-row">
+              <label>Texture Name</label>
+              <input type="text" id="textureNameInput" placeholder="e.g. 'armor', 'weapon'">
+            </div>
+            <button class="btn tiny warning" id="textureAssignBtn" disabled>Assign Texture</button>
+            <div id="textureAssignedList" style="margin-top:8px; max-height:120px; overflow:auto; font-size:0.8rem;"></div>
+          </div>
+          <div class="settings-section" id="spriteSheetSection" style="display:none">
+            <h4>Sprite Sheet</h4>
+            <div class="color-row">
+              <label>Upload Sprite Sheet</label>
+              <input type="file" id="spriteSheetUploadInput" accept="image/*" style="display:none">
+              <button class="btn tiny" id="spriteSheetUploadBtn">Browse...</button>
+            </div>
+            <div style="margin-top:8px; border:1px solid #333; min-height:150px; background:#0a0a0f;">
+              <img id="spriteSheetPreview" src="" style="max-width:100%; max-height:200px; display:block; margin:auto;">
+            </div>
+            <div class="color-row slider-row">
+              <label>Region Width</label>
+              <input type="range" id="sheetRegionWidth" min="10" max="500" value="100" class="range-small">
+              <span id="sheetRegionWidthVal" class="val-display">100</span>
+            </div>
+            <div class="color-row slider-row">
+              <label>Region Height</label>
+              <input type="range" id="sheetRegionHeight" min="10" max="500" value="100" class="range-small">
+              <span id="sheetRegionHeightVal" class="val-display">100</span>
+            </div>
+            <button class="btn tiny success" id="sheetAddRegionBtn" disabled>Add Region</button>
+            <div id="sheetRegionsList" style="margin-top:8px; font-size:0.8rem;"></div>
+            <button class="btn tiny danger" id="sheetClearRegionsBtn" style="margin-top:4px;">Clear All</button>
+          </div>
         </div>
 
         <!-- DATABASE TAB -->
