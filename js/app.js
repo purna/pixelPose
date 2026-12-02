@@ -914,7 +914,17 @@ async function init() {
     onEditSaved: (i) => modals.openSaveModal(i),
     onDeleteSaved: deleteSavedAnimation
   });
-  
+
+  spriteTextures.init(state, {
+    onPartChange: (bodyType, partKey, partData) => {
+      loadCustomParts(bodyType, { [partKey]: partData });
+      render();
+    },
+    onSheetRegionAdd: (region) => {
+      // Handle sprite sheet region addition
+    }
+  });
+
   // Header button handlers
   document.getElementById('flipHBtn').addEventListener('click', flipHorizontal);
   document.getElementById('flipDirectionBtn').addEventListener('click', flipDirection);
