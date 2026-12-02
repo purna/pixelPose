@@ -1,332 +1,332 @@
 {
-  "name": "Attack Cycle",
+  "name": "Attack Cycle - Child (Side View)",
   "author": "PixelPose",
-  "description": "Simple attack animation.",
+  "description": "Example attack animation for Child.",
   "category": "human",
   "bodyType": "child",
   "height": 130,
   "direction": "left",
   "frames": [
     {
-      "label": "Windup",
       "nodes": [
         {
           "id": "head",
           "label": "Head",
-          "x": 3.6,
-          "y": -86.7
+          "x": 1.33,
+          "y": -66.15
         },
         {
           "id": "neck",
           "label": "Neck",
-          "x": 0,
-          "y": -72.2
+          "x": 1.229,
+          "y": -46.051
         },
         {
           "id": "chest",
           "label": "Chest",
-          "x": 0,
-          "y": -57.8
-        },
-        {
-          "id": "pelvis",
-          "label": "Pelvis",
-          "x": 0,
-          "y": -14.4
-        },
-        {
-          "id": "bum",
-          "label": "Bum",
-          "x": 0,
-          "y": 0
+          "x": 0.5,
+          "y": -19.984
         },
         {
           "id": "shoulder_l",
-          "label": "Shoulder L",
-          "x": -10.8,
-          "y": -54.2
+          "label": "Shldr L",
+          "x": -1.5,
+          "y": -21.984
+        },
+        {
+          "id": "shoulder_r",
+          "label": "Shldr R",
+          "x": 2.5,
+          "y": -21.984
         },
         {
           "id": "elbow_l",
           "label": "Elbow L",
-          "x": -32.5,
-          "y": -68.6
-        },
-        {
-          "id": "hand_l",
-          "label": "Hand L",
-          "x": -43.3,
-          "y": -86.7
-        },
-        {
-          "id": "shoulder_r",
-          "label": "Shoulder R",
-          "x": 10.8,
-          "y": -54.2
+          "x": 2.198,
+          "y": -57.85
         },
         {
           "id": "elbow_r",
           "label": "Elbow R",
-          "x": 32.5,
-          "y": -43.3
+          "x": 39.849,
+          "y": -40.343
+        },
+        {
+          "id": "hand_l",
+          "label": "Hand L",
+          "x": -27.827,
+          "y": -51.977
         },
         {
           "id": "hand_r",
           "label": "Hand R",
-          "x": 43.3,
-          "y": -32.5
+          "x": 37.585,
+          "y": -8.801
+        },
+        {
+          "id": "pelvis",
+          "label": "Pelvis",
+          "x": 4.5,
+          "y": 34.016
+        },
+        {
+          "id": "bum",
+          "label": "Bum",
+          "x": 5.5,
+          "y": 52.016
         },
         {
           "id": "hip_l",
           "label": "Hip L",
-          "x": -7.2,
-          "y": -10.8
-        },
-        {
-          "id": "knee_l",
-          "label": "Knee L",
-          "x": -14.4,
-          "y": 25.3
-        },
-        {
-          "id": "foot_l",
-          "label": "Foot L",
-          "x": -10.8,
-          "y": 61.4
+          "x": 2.5,
+          "y": 52.016
         },
         {
           "id": "hip_r",
           "label": "Hip R",
-          "x": 7.2,
-          "y": -10.8
+          "x": 8.5,
+          "y": 52.016
+        },
+        {
+          "id": "knee_l",
+          "label": "Knee L",
+          "x": -8.029,
+          "y": 99.525
         },
         {
           "id": "knee_r",
           "label": "Knee R",
-          "x": 18.1,
-          "y": 21.7
+          "x": 14.572,
+          "y": 98.007
+        },
+        {
+          "id": "foot_l",
+          "label": "Foot L",
+          "x": -17.07,
+          "y": 146.709
         },
         {
           "id": "foot_r",
           "label": "Foot R",
-          "x": 21.7,
-          "y": 57.8
+          "x": 16.34,
+          "y": 146.016
         }
-      ]
+      ],
+      "label": "Windup"
     },
     {
-      "label": "Strike",
       "nodes": [
         {
           "id": "head",
           "label": "Head",
-          "x": -3.6,
-          "y": -83.1
+          "x": -8.087,
+          "y": -66.131
         },
         {
           "id": "neck",
           "label": "Neck",
-          "x": -3.6,
-          "y": -68.6
+          "x": -7.137,
+          "y": -46.053
         },
         {
           "id": "chest",
           "label": "Chest",
-          "x": -3.6,
-          "y": -54.2
-        },
-        {
-          "id": "pelvis",
-          "label": "Pelvis",
-          "x": -3.6,
-          "y": -10.8
-        },
-        {
-          "id": "bum",
-          "label": "Bum",
-          "x": -3.6,
-          "y": 3.6
+          "x": -6.5,
+          "y": -19.984
         },
         {
           "id": "shoulder_l",
-          "label": "Shoulder L",
-          "x": -14.4,
-          "y": -50.6
+          "label": "Shldr L",
+          "x": -8.5,
+          "y": -21.984
+        },
+        {
+          "id": "shoulder_r",
+          "label": "Shldr R",
+          "x": -4.5,
+          "y": -21.984
         },
         {
           "id": "elbow_l",
           "label": "Elbow L",
-          "x": -39.7,
-          "y": -46.9
-        },
-        {
-          "id": "hand_l",
-          "label": "Hand L",
-          "x": -68.6,
-          "y": -43.3
-        },
-        {
-          "id": "shoulder_r",
-          "label": "Shoulder R",
-          "x": 7.2,
-          "y": -50.6
+          "x": -40.917,
+          "y": -37.768
         },
         {
           "id": "elbow_r",
           "label": "Elbow R",
-          "x": 21.7,
-          "y": -32.5
+          "x": 31.067,
+          "y": -43.594
+        },
+        {
+          "id": "hand_l",
+          "label": "Hand L",
+          "x": -69.15,
+          "y": -25.983
         },
         {
           "id": "hand_r",
           "label": "Hand R",
-          "x": 32.5,
-          "y": -18.1
+          "x": 39.782,
+          "y": -13.196
+        },
+        {
+          "id": "pelvis",
+          "label": "Pelvis",
+          "x": -2.5,
+          "y": 34.016
+        },
+        {
+          "id": "bum",
+          "label": "Bum",
+          "x": -1.5,
+          "y": 52.016
         },
         {
           "id": "hip_l",
           "label": "Hip L",
-          "x": -10.8,
-          "y": -7.2
-        },
-        {
-          "id": "knee_l",
-          "label": "Knee L",
-          "x": -21.7,
-          "y": 28.9
-        },
-        {
-          "id": "foot_l",
-          "label": "Foot L",
-          "x": -18.1,
-          "y": 65
+          "x": -4.5,
+          "y": 52.016
         },
         {
           "id": "hip_r",
           "label": "Hip R",
-          "x": 3.6,
-          "y": -7.2
+          "x": 1.5,
+          "y": 52.016
+        },
+        {
+          "id": "knee_l",
+          "label": "Knee L",
+          "x": -17.086,
+          "y": 99.022
         },
         {
           "id": "knee_r",
           "label": "Knee R",
-          "x": 10.8,
-          "y": 32.5
+          "x": 14.633,
+          "y": 96.508
+        },
+        {
+          "id": "foot_l",
+          "label": "Foot L",
+          "x": -28.172,
+          "y": 145.767
         },
         {
           "id": "foot_r",
           "label": "Foot R",
-          "x": 14.4,
-          "y": 68.6
+          "x": 26.887,
+          "y": 142.96
         }
-      ]
+      ],
+      "label": "Strike"
     },
     {
-      "label": "Recover",
       "nodes": [
         {
           "id": "head",
           "label": "Head",
-          "x": 0,
-          "y": -85.2
+          "x": -7.5,
+          "y": -65.984
         },
         {
           "id": "neck",
           "label": "Neck",
-          "x": 0,
-          "y": -70.8
+          "x": -5.5,
+          "y": -45.984
         },
         {
           "id": "chest",
           "label": "Chest",
-          "x": 0,
-          "y": -56.3
-        },
-        {
-          "id": "pelvis",
-          "label": "Pelvis",
-          "x": 0,
-          "y": -13
-        },
-        {
-          "id": "bum",
-          "label": "Bum",
-          "x": 0,
-          "y": 1.4
+          "x": -3.5,
+          "y": -19.984
         },
         {
           "id": "shoulder_l",
-          "label": "Shoulder L",
-          "x": -10.8,
-          "y": -52.7
+          "label": "Shldr L",
+          "x": -5.5,
+          "y": -21.984
+        },
+        {
+          "id": "shoulder_r",
+          "label": "Shldr R",
+          "x": -1.5,
+          "y": -21.984
         },
         {
           "id": "elbow_l",
           "label": "Elbow L",
-          "x": -25.3,
-          "y": -36.1
-        },
-        {
-          "id": "hand_l",
-          "label": "Hand L",
-          "x": -36.1,
-          "y": -21.7
-        },
-        {
-          "id": "shoulder_r",
-          "label": "Shoulder R",
-          "x": 10.8,
-          "y": -52.7
+          "x": -18.327,
+          "y": -55.681
         },
         {
           "id": "elbow_r",
           "label": "Elbow R",
-          "x": 25.3,
-          "y": -36.1
+          "x": 28.682,
+          "y": -50.638
+        },
+        {
+          "id": "hand_l",
+          "label": "Hand L",
+          "x": -41.157,
+          "y": -35.314
         },
         {
           "id": "hand_r",
           "label": "Hand R",
-          "x": 36.1,
-          "y": -21.7
+          "x": 30.261,
+          "y": -19.055
+        },
+        {
+          "id": "pelvis",
+          "label": "Pelvis",
+          "x": 0.5,
+          "y": 34.016
+        },
+        {
+          "id": "bum",
+          "label": "Bum",
+          "x": 1.5,
+          "y": 52.016
         },
         {
           "id": "hip_l",
           "label": "Hip L",
-          "x": -7.2,
-          "y": -9.4
-        },
-        {
-          "id": "knee_l",
-          "label": "Knee L",
-          "x": -8.7,
-          "y": 28.9
-        },
-        {
-          "id": "foot_l",
-          "label": "Foot L",
-          "x": -7.2,
-          "y": 65
+          "x": -1.5,
+          "y": 52.016
         },
         {
           "id": "hip_r",
           "label": "Hip R",
-          "x": 7.2,
-          "y": -9.4
+          "x": 4.5,
+          "y": 52.016
+        },
+        {
+          "id": "knee_l",
+          "label": "Knee L",
+          "x": -9.71,
+          "y": 99.98
         },
         {
           "id": "knee_r",
           "label": "Knee R",
-          "x": 8.7,
-          "y": 28.9
+          "x": 10.703,
+          "y": 97.989
+        },
+        {
+          "id": "foot_l",
+          "label": "Foot L",
+          "x": -10.5,
+          "y": 148.016
         },
         {
           "id": "foot_r",
           "label": "Foot R",
-          "x": 7.2,
-          "y": 65
+          "x": 9.5,
+          "y": 146.016
         }
-      ]
+      ],
+      "label": "Recover"
     }
   ]
 }
