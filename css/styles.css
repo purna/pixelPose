@@ -1411,3 +1411,25 @@ input[type="checkbox"].toggle:checked::before {
     font-size: 0.6rem;
     color: var(--text-dim);
 }
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   TEXTURE / SPRITE SHEET UI
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.btn.tiny {
+    padding: 0.25rem 0.55rem;
+    font-size: 0.6rem;
+}
+
+#spriteSheetCanvas {
+    touch-action: none;
+}
+
+#textureSection,
+#spriteSheetSection {
+    min-height: 0;
+}
+
+#textureAssignedList div,
+#sheetRegionsList div {
+    font-family: 'Space Mono', monospace;
+}

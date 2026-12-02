@@ -39,6 +39,8 @@ const Config = {
             'data/animations/walk-cycle-male.json',
             'data/animations/run-cycle-male.json',
             'data/animations/jump-cycle-male.json',
+            'data/animations/attack-cycle-male.json',
+            'data/animations/defend-cycle-male.json',
             'data/animations/walk-jump-cycle-male.json',
             'data/animations/run-jump-cycle-male.json'
         ],
@@ -46,28 +48,38 @@ const Config = {
             'data/animations/walk-cycle-female.json',
             'data/animations/run-cycle-female.json',
             'data/animations/jump-cycle-female.json',
+            'data/animations/attack-cycle-female.json',
+            'data/animations/defend-cycle-female.json',
             'data/animations/walk-jump-cycle-female.json',
             'data/animations/run-jump-cycle-female.json'
         ],
         'child': [
             'data/animations/walk-cycle-child.json',
             'data/animations/run-cycle-child.json',
-            'data/animations/jump-cycle-child.json'
+            'data/animations/jump-cycle-child.json',
+            'data/animations/attack-cycle-child.json',
+            'data/animations/defend-cycle-child.json'
         ],
         'horse': [
             'data/animations/walk-cycle-horse.json',
             'data/animations/run-cycle-horse.json',
-            'data/animations/jump-cycle-horse.json'
+            'data/animations/jump-cycle-horse.json',
+            'data/animations/attack-cycle-horse.json',
+            'data/animations/defend-cycle-horse.json'
         ],
         'dog': [
             'data/animations/walk-cycle-dog.json',
             'data/animations/run-cycle-dog.json',
-            'data/animations/jump-cycle-dog.json'
+            'data/animations/jump-cycle-dog.json',
+            'data/animations/attack-cycle-dog.json',
+            'data/animations/defend-cycle-dog.json'
         ],
         'cat': [
             'data/animations/walk-cycle-cat.json',
             'data/animations/run-cycle-cat.json',
-            'data/animations/jump-cycle-cat.json'
+            'data/animations/jump-cycle-cat.json',
+            'data/animations/attack-cycle-cat.json',
+            'data/animations/defend-cycle-cat.json'
         ]
     },
 

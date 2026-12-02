@@ -71,6 +71,7 @@ function ensurePartUI() {
   sheetSection.innerHTML = `
     <h4>Sprite Sheet Slicer</h4>
     <p class="settings-hint">Upload a sprite sheet, slice it into named regions, and assign regions to body parts.</p>
+    <p class="settings-hint" style="color:var(--accent,#00ffcc);">Free CC0 sheets: <a href="https://kenney.nl/assets/modular-characters" target="_blank" rel="noopener" style="color:inherit;">Kenney Modular Characters</a> · <a href="https://opengameart.org/art-search-advanced?keys=character+sheet&field_art_type_tid%5B%5D=9" target="_blank" rel="noopener" style="color:inherit;">OpenGameArt</a> · <a href="https://itch.io/game-assets/free/tag-spritesheet" target="_blank" rel="noopener" style="color:inherit;">itch.io</a></p>
     <div class="color-row" style="gap:8px;align-items:center;">
       <input type="file" id="spriteSheetUploadInput" accept="image/*" style="display:none">
       <button class="btn tiny" id="spriteSheetUploadBtn"><i class="fas fa-file-image"></i> Upload Sheet</button>

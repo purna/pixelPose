@@ -1,4 +1,6 @@
 import { state } from '../core/state.js';
+import { render } from '../core/renderer.js';
+import { loadCustomParts } from '../spriteLoader.js';
 
 let callbacks = null;
 
@@ -101,8 +103,8 @@ export function exportJSON() {
     frames: state.frames,
     bones: state.bones,
     constraints: state.constraints,
-    savedAnimations: JSON.parse(localStorage.getItem('poseforge_anims') || '[]'),
-    spriteBox: state.spriteBox
+    spriteBox: state.spriteBox,
+    sprite: state.sprite
   };
   downloadJSON(JSON.stringify(data, null, 2), (state.meta.name || 'animation').replace(/\s+/g, '_') + '.json');
 }

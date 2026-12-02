@@ -102,8 +102,8 @@ async function loadBody(bodyType) {
   timeline.updateFrameBadge();
   sidebar.updateAnimationList(bodyType);
   sidebar.updateBoneLengthsUI(state, render);
-  loadSprites(bodyType, state.sprite.customParts).then(() => {
-    spriteTextures.init(state, callbacks.onTextureChange);
+  loadSprites(bodyType, state.sprite.customParts[bodyType] || {}).then(() => {
+    spriteTextures.refresh();
     render();
   });
   saveHistory();
@@ -138,6 +138,24 @@ async function loadAnimationPreset(presetName) {
     state.meta.category = animData.category || 'human';
     state.meta.bodyType = animData.bodyType || state.meta.bodyType;
     state.meta.direction = animData.direction || 'left';
+
+    // Restore sprite data from saved animation
+    if (animData.sprite) {
+      const spriteData = animData.sprite;
+      if (spriteData.customParts) {
+        state.sprite.customParts = { ...state.sprite.customParts, ...spriteData.customParts };
+      }
+      if (spriteData.sheet) {
+        state.sprite.sheet = spriteData.sheet;
+        spriteTextures.refresh();
+      }
+      // Sync custom parts to spriteLoader cache
+      for (const bodyType of Object.keys(spriteData.customParts || {})) {
+        loadCustomParts(bodyType, spriteData.customParts[bodyType]).then(() => {
+          render();
+        });
+      }
+    }
 
     // Merge node labels from current skeleton
     state.frames = [];
@@ -439,6 +457,22 @@ async function importAnimation(file) {
   state.meta.category = data.category || 'human';
   state.meta.bodyType = data.bodyType || state.meta.bodyType;
   state.meta.direction = data.direction || 'left';
+
+  // Restore sprite data from imported JSON
+  if (data.sprite) {
+    if (data.sprite.customParts) {
+      state.sprite.customParts = data.sprite.customParts;
+      for (const bodyType of Object.keys(data.sprite.customParts)) {
+        loadCustomParts(bodyType, state.sprite.customParts[bodyType]).then(() => {
+          render();
+        });
+      }
+    }
+    if (data.sprite.sheet) {
+      state.sprite.sheet = data.sprite.sheet;
+      spriteTextures.refresh();
+    }
+  }
   if (data.spriteBox) {
     Object.assign(state.spriteBox, data.spriteBox);
     state.view.charScale = state.spriteBox.scale || 1;
@@ -916,13 +950,7 @@ async function init() {
   });
 
   spriteTextures.init(state, {
-    onPartChange: (bodyType, partKey, partData) => {
-      loadCustomParts(bodyType, { [partKey]: partData });
-      render();
-    },
-    onSheetRegionAdd: (region) => {
-      // Handle sprite sheet region addition
-    }
+    onChange: () => render()
   });
 
   // Header button handlers
